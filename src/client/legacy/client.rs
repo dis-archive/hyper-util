@@ -1217,6 +1217,18 @@ impl Builder {
         self
     }
 
+    /// Record raw request headers sent.
+    pub fn http1_record_raw_request_headers(&mut self, val: bool) -> &mut Self {
+        self.h1_builder.record_raw_request_headers(val);
+        self
+    }
+
+    /// Record raw response headers received.
+    pub fn http1_record_raw_response_headers(&mut self, val: bool) -> &mut Self {
+        self.h1_builder.record_raw_response_headers(val);
+        self
+    }
+
     /// Set whether to support preserving original header cases.
     ///
     /// Currently, this will record the original cases received, and store them
